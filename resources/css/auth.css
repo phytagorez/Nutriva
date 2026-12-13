@@ -1,0 +1,148 @@
+.nutriva-login-background {
+    --auth-gutter: clamp(0.75rem, 3vw, 3.5rem);
+    display: grid;
+    min-block-size: 100svh;
+    place-items: center;
+    padding: var(--auth-gutter);
+    padding-block-start: max(var(--auth-gutter), env(safe-area-inset-top));
+    padding-block-end: max(var(--auth-gutter), env(safe-area-inset-bottom));
+    background:
+        radial-gradient(
+            ellipse at 12% 0%,
+            var(--pistachio-100) 0%,
+            transparent 58%
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            var(--pistachio-600) 0%,
+            transparent 55%
+        ),
+        var(--pistachio-400);
+}
+
+.nutriva-auth-shell {
+    position: relative;
+    isolation: isolate;
+    inline-size: min(100%, 30rem);
+    overflow: clip;
+    border: 1px solid var(--pistachio-300);
+    border-radius: 2rem;
+    background: var(--pistachio-200);
+    box-shadow: 0 24px 80px -32px #688f4d66;
+}
+
+.nutriva-auth-visual {
+    position: relative;
+    block-size: clamp(9rem, 27svh, 16rem);
+    overflow: hidden;
+}
+
+.nutriva-auth-illustration {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: cover;
+    object-position: center 65%;
+    pointer-events: none;
+}
+
+.nutriva-auth-brand {
+    position: absolute;
+    inset-block-start: clamp(1.25rem, 3vw, 2.5rem);
+    inset-inline-start: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+.nutriva-auth-divider {
+    display: none;
+    pointer-events: none;
+}
+
+.nutriva-auth-form {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: 27rem;
+    margin-block-start: -2rem;
+    border-radius: 2rem 2rem 0 0;
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    padding-block: clamp(1.75rem, 4svh, 2.75rem);
+    background: var(--card);
+    color: var(--foreground);
+}
+
+.nutriva-auth-content {
+    inline-size: 100%;
+    max-inline-size: 26rem;
+    min-inline-size: 0;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+}
+
+.nutriva-auth-content > h1 {
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.nutriva-auth-content > p {
+    text-align: center;
+    text-wrap: pretty;
+}
+
+.nutriva-auth-form [data-slot='input'] {
+    background-color: var(--background);
+    font-size: 1rem;
+}
+
+.nutriva-auth-form [data-slot='checkbox'] {
+    border-color: var(--primary);
+}
+
+.nutriva-auth-form [role='alert'] p {
+    color: var(--destructive);
+}
+
+@media (width >= 56rem) {
+    .nutriva-auth-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+        inline-size: min(100%, 76rem);
+        min-block-size: clamp(34rem, 80svh, 46rem);
+        border-radius: 1.75rem;
+    }
+
+    .nutriva-auth-visual {
+        position: static;
+        block-size: auto;
+    }
+
+    .nutriva-auth-illustration {
+        inline-size: 72%;
+        object-position: left bottom;
+    }
+
+    .nutriva-auth-divider {
+        position: absolute;
+        inset: 0;
+        display: block;
+        block-size: 100%;
+        inline-size: 100%;
+    }
+
+    .nutriva-auth-form {
+        min-block-size: 0;
+        margin: 0;
+        border-radius: 0;
+        padding: clamp(2rem, 4vw, 4rem);
+        background: transparent;
+    }
+
+    .nutriva-auth-content > h1,
+    .nutriva-auth-content > p {
+        text-align: left;
+    }
+}

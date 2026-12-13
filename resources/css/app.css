@@ -1,0 +1,122 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@import './auth.css';
+@import './dashboard.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Palet pistachio dari referensi Nutriva. */
+:root,
+.dark,
+.nutriva-theme {
+    color-scheme: light;
+    --pistachio-700: #688f4d;
+    --pistachio-600: #88b06d;
+    --pistachio-500: #a6cc8f;
+    --pistachio-400: #c6e6b3;
+    --pistachio-300: #dbf2ce;
+    --pistachio-200: #ebfae3;
+    --pistachio-100: #f8fff5;
+    --background: var(--pistachio-200);
+    --foreground: #293a20;
+    --card: var(--pistachio-100);
+    --card-foreground: var(--foreground);
+    --popover: var(--pistachio-100);
+    --popover-foreground: var(--foreground);
+    --primary: var(--pistachio-700);
+    --primary-foreground: #111b0b;
+    --secondary: var(--pistachio-300);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--pistachio-200);
+    --muted-foreground: #4b633c;
+    --accent: var(--pistachio-400);
+    --accent-foreground: var(--foreground);
+    --destructive: #b13c36;
+    --destructive-foreground: var(--pistachio-100);
+    --border: var(--pistachio-400);
+    --input: var(--pistachio-600);
+    --ring: var(--pistachio-700);
+    --chart-1: var(--pistachio-700);
+    --chart-2: var(--pistachio-600);
+    --chart-3: var(--pistachio-500);
+    --chart-4: var(--pistachio-400);
+    --chart-5: var(--pistachio-300);
+    --radius: 0.625rem;
+    --sidebar: var(--pistachio-100);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
